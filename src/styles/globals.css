@@ -1,48 +1,89 @@
+/* 1. Color Palette & Themes */
 :root {
-  --primary-color: #6200ee;
-  --primary-variant-color: #3700b3;
-  --secondary-color: #03dac6;
+  /* Core Palette */
+  --primary: #FF6F61; /* Coral */
+  --secondary: #5C6BC0; /* Indigo */
 
-  --background-color-light: #ffffff;
-  --surface-color-light: #ffffff;
-  --on-background-color-light: #000000;
-  --on-surface-color-light: #000000;
+  /* Accent Palette */
+  --accent-green: #4CAF50;
+  --accent-red: #F44336;
+  --accent-blue: #2196F3;
 
-  --background-color-dark: #121212;
-  --surface-color-dark: #1e1e1e;
-  --on-background-color-dark: #ffffff;
-  --on-surface-color-dark: #ffffff;
+  /* Light Theme */
+  --bg-light: #FAFAFA;
+  --surface-light: #FFFFFF;
+  --text-primary-light: #212121;
+  --text-secondary-light: #757575;
+  --shadow-light: rgba(0, 0, 0, 0.1);
 
-  --error-color: #b00020;
-  --on-primary-color: #ffffff;
-  --on-secondary-color: #000000;
-  --on-error-color: #ffffff;
+  /* Dark Theme */
+  --bg-dark: #121212;
+  --surface-dark: #1E1E1E;
+  --text-primary-dark: #FAFAFA;
+  --text-secondary-dark: #BDBDBD;
+  --shadow-dark: rgba(255, 255, 255, 0.1);
+
+  /* Spacing & Radius */
+  --spacing-unit: 8px;
+  --border-radius: 12px;
 }
 
 body {
-  --background-color: var(--background-color-light);
-  --surface-color: var(--surface-color-light);
-  --on-background-color: var(--on-background-color-light);
-  --on-surface-color: var(--on-surface-color-light);
-  transition: background-color 0.3s, color 0.3s;
+  /* Default to Light Theme */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --shadow: var(--shadow-light);
+
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body.dark-mode {
-  --background-color: var(--background-color-dark);
-  --surface-color: var(--surface-color-dark);
-  --on-background-color: var(--on-background-color-dark);
-  --on-surface-color: var(--on-surface-color-dark);
+  /* Switch to Dark Theme */
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --shadow: var(--shadow-dark);
 }
+
+/* 2. Typography & Visual Hierarchy */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap');
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--background-color);
-  color: var(--on-background-color);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  margin-top: 0;
+}
+
+p {
+  margin-top: 0;
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--secondary);
 }
 
 * {

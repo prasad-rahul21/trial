@@ -40,6 +40,7 @@ const Login: React.FC = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-label="Email Address"
+            className="form-input"
           />
         </div>
         <div className="input-group">
@@ -49,14 +50,14 @@ const Login: React.FC = () => {
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             aria-label="Mobile Number"
+            className="form-input"
           />
         </div>
         <motion.button
-          className="continue-button"
+          className="btn btn-primary"
           onClick={handleContinue}
           disabled={!isButtonEnabled}
-          whileHover={{ scale: isButtonEnabled ? 1.05 : 1 }}
-          whileTap={{ scale: isButtonEnabled ? 0.95 : 1 }}
+          whileTap={{ scale: isButtonEnabled ? 0.98 : 1 }}
           transition={{ type: 'spring', stiffness: 400, damping: 17 }}
         >
           Continue

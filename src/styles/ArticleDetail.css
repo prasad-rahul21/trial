@@ -1,74 +1,95 @@
 .article-detail-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   z-index: 100;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
+  height: 100%;
 }
 
 .article-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
-  position: sticky;
+  padding: 16px 24px;
+  position: absolute;
   top: 0;
-  background-color: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
+  left: 0;
+  right: 0;
   z-index: 101;
-  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.3s ease;
 }
 
+/* Add background to header on scroll - this would require JS, so we'll do a simpler version */
+.article-detail-container:not(:global(.no-scroll)) .article-header {
+  background-color: var(--bg-translucent, rgba(255, 255, 255, 0.8));
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--shadow);
+}
+
+.dark-mode .article-header {
+  --bg-translucent: rgba(18, 18, 18, 0.8);
+}
+
+
 .back-button, .action-button {
-  background: none;
-  border: none;
+  background: var(--surface);
+  border: 1px solid var(--shadow-light);
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
 }
 
-.back-button {
-  color: var(--primary-color);
+.back-button:hover, .action-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px var(--shadow);
+  color: var(--primary);
 }
 
 .action-button {
-  font-size: 1.5rem;
+  color: var(--text-secondary);
 }
 
 .article-actions {
   display: flex;
-  gap: 1rem;
+  gap: 12px;
 }
 
 .article-image {
   width: 100%;
-  height: 250px;
+  height: 300px;
   object-fit: cover;
+  margin-bottom: 24px;
 }
 
 .article-content-full {
-  padding: 1.5rem;
-  max-width: 800px; /* Max width for readability */
-  margin: 0 auto; /* Center the content */
+  padding: 0 24px 48px 24px;
+  max-width: 720px; /* Optimal reading width */
+  margin: 0 auto;
   width: 100%;
 }
 
 .article-content-full h1 {
-  font-size: 2.2rem;
-  margin: 0 0 1rem 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
   line-height: 1.2;
+  margin: 0 0 16px 0;
+  color: var(--text-primary);
 }
 
 .article-content-full p {
+  font-family: 'Inter', sans-serif;
   font-size: 1.1rem;
-  line-height: 1.7;
-  color: #333;
-  margin-bottom: 1.5rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
 }
 
 .article-not-found {

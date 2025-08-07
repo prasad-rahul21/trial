@@ -50,10 +50,15 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSwipe, index, tota
       exit={{ x: x.get() > 0 ? 300 : -300, opacity: 0, scale: 0.5, transition: { duration: 0.4 } }}
     >
       <motion.div className="overlay-like" style={{ opacity: likeOpacity }}>
-        ✅
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 6L9 17L4 12" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
       </motion.div>
       <motion.div className="overlay-nope" style={{ opacity: nopeOpacity }}>
-        ❌
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M6 6L18 18" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
       </motion.div>
       <div className="card-content">
         <h3>{article.title}</h3>

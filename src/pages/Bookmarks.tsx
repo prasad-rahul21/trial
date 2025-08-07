@@ -39,8 +39,8 @@ const Bookmarks: React.FC<BookmarksProps> = ({ savedArticles, onRemoveArticle })
                   <h4>{article.title}</h4>
                   <p>{article.description}</p>
                   <div className="bookmark-actions">
-                    <button className="view-button" onClick={() => navigate(`/article/${article.id}`)}>View</button>
-                    <button className="remove-button" onClick={() => onRemoveArticle(article.id)}>Remove</button>
+                    <motion.button className="btn btn-secondary" onClick={() => navigate(`/article/${article.id}`)} whileTap={{scale: 0.95}}>View</motion.button>
+                    <motion.button className="btn" onClick={() => onRemoveArticle(article.id)} whileTap={{scale: 0.95}}>Remove</motion.button>
                   </div>
                 </div>
               </motion.div>

@@ -2,6 +2,6 @@ export interface Article {
   id: number;
   title: string;
   description: string;
-  image?: string;
+  image: string;
   content: string;
 }

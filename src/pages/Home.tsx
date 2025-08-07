@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import { MOCK_ARTICLES, Article } from '../utils/mockData';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useToast } from '../contexts/ToastContext';
+import { MOCK_ARTICLES } from '../utils/mockData';
+import { Article } from '../types';
 import ArticleCard from '../components/ArticleCard';
 import '../styles/Home.css';
 
@@ -10,10 +12,12 @@ interface HomeProps {
 
 const Home: React.FC<HomeProps> = ({ onSaveArticle }) => {
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES);
+  const { showToast } = useToast();
 
   const handleSwipe = (direction: 'left' | 'right', swipedArticle: Article) => {
     if (direction === 'right') {
       onSaveArticle(swipedArticle);
+      showToast('Article saved!', 'success');
     }
     setArticles(prevArticles => prevArticles.filter(a => a.id !== swipedArticle.id));
   };
@@ -48,20 +52,22 @@ const Home: React.FC<HomeProps> = ({ onSaveArticle }) => {
       </div>
 
       <div className="swipe-buttons">
-        <button
+        <motion.button
           className="swipe-button skip-button"
           onClick={() => handleAction('left')}
           disabled={articles.length === 0}
+          whileTap={{ scale: 0.9 }}
         >
-          ❌
-        </button>
-        <button
+          Skip
+        </motion.button>
+        <motion.button
           className="swipe-button save-button"
           onClick={() => handleAction('right')}
           disabled={articles.length === 0}
+          whileTap={{ scale: 0.9 }}
         >
-          💾
-        </button>
+          Save
+        </motion.button>
       </div>
     </div>
   );

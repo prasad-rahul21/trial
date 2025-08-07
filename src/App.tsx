@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import Login from './pages/Login';
 import Interests from './pages/Interests';
 import Home from './pages/Home';
@@ -9,36 +10,37 @@ import Profile from './pages/Profile';
 import Navbar from './components/Navbar';
 import { Article } from './types';
 import { MOCK_ARTICLES } from './utils/mockData';
+import { ToastProvider } from './contexts/ToastContext';
 import './styles/globals.css';
+import './styles/components.css';
+import './styles/Toast.css';
 
-const App: React.FC = () => {
-  const [userInterests, setUserInterests] = useState<string[]>([]);
-  const [savedArticles, setSavedArticles] = useState<Article[]>([]);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+interface AppContentProps {
+  userInterests: string[];
+  savedArticles: Article[];
+  isDarkMode: boolean;
+  setIsDarkMode: (value: boolean) => void;
+  handleSaveArticle: (article: Article) => void;
+  handleRemoveArticle: (articleId: number) => void;
+  setUserInterests: (interests: string[]) => void;
+}
 
-  useEffect(() => {
-    const body = document.body;
-    if (isDarkMode) {
-      body.classList.add('dark-mode');
-    } else {
-      body.classList.remove('dark-mode');
-    }
-  }, [isDarkMode]);
-
-  const handleSaveArticle = (article: Article) => {
-    if (!savedArticles.some(a => a.id === article.id)) {
-      setSavedArticles(prev => [...prev, article]);
-    }
-  };
-
-  const handleRemoveArticle = (articleId: number) => {
-    setSavedArticles(prev => prev.filter(a => a.id !== articleId));
-  };
+const AppContent: React.FC<AppContentProps> = ({
+  userInterests,
+  savedArticles,
+  isDarkMode,
+  setIsDarkMode,
+  handleSaveArticle,
+  handleRemoveArticle,
+  setUserInterests,
+}) => {
+  const location = useLocation();
+  const showNavbar = ['/home', '/bookmarks', '/profile'].includes(location.pathname);
 
   return (
-    <Router>
-      <div className="app-container">
-        <Routes>
+    <>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
           <Route path="/login" element={<Login />} />
           <Route path="/interests" element={<Interests setUserInterests={setUserInterests} />} />
           <Route path="/home" element={<Home onSaveArticle={handleSaveArticle} />} />
@@ -56,21 +58,48 @@ const App: React.FC = () => {
           />
           <Route path="/" element={<Navigate to="/login" />} />
         </Routes>
-        {/* Render Navbar conditionally based on route */}
-        <LocationBasedNavbar />
-      </div>
-    </Router>
+      </AnimatePresence>
+      {showNavbar && <Navbar />}
+    </>
   );
 };
 
+const App: React.FC = () => {
+  const [userInterests, setUserInterests] = useState<string[]>([]);
+  const [savedArticles, setSavedArticles] = useState<Article[]>([]);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
+  useEffect(() => {
+    document.body.classList.toggle('dark-mode', isDarkMode);
+  }, [isDarkMode]);
 
-const LocationBasedNavbar: React.FC = () => {
-  const location = useLocation();
-  const showNavbar = ['/home', '/bookmarks', '/profile'].includes(location.pathname);
+  const handleSaveArticle = (article: Article) => {
+    if (!savedArticles.some(a => a.id === article.id)) {
+      setSavedArticles(prev => [...prev, article]);
+    }
+  };
 
-  return showNavbar ? <Navbar /> : null;
+  const handleRemoveArticle = (articleId: number) => {
+    setSavedArticles(prev => prev.filter(a => a.id !== articleId));
+  };
+
+  return (
+    <ToastProvider>
+      <Router>
+        <div className="app-container">
+          <AppContent
+            userInterests={userInterests}
+            savedArticles={savedArticles}
+            isDarkMode={isDarkMode}
+            setIsDarkMode={setIsDarkMode}
+            handleSaveArticle={handleSaveArticle}
+            handleRemoveArticle={handleRemoveArticle}
+            setUserInterests={setUserInterests}
+          />
+        </div>
+      </Router>
+    </ToastProvider>
+  );
 };
-
 
 export default App;

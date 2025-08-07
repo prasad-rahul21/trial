@@ -1,7 +1,5 @@
 import { Article } from '../types';
 
-export type { Article };
-
 export const MOCK_ARTICLES: Article[] = [
   {
     id: 1,
