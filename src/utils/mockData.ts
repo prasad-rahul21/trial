@@ -1,5 +1,7 @@
 import { Article } from '../types';
 
+export type { Article };
+
 export const MOCK_ARTICLES: Article[] = [
   {
     id: 1,
@@ -36,7 +38,7 @@ export const MOCK_ARTICLES: Article[] = [
     image: 'https://images.unsplash.com/photo-1549488344-cbb6c34cf08b?q=80&w=2070&auto=format&fit=crop',
     content: 'Full article content about the deep sea...'
   },
-    {
+  {
     id: 6,
     title: 'The Art of Minimalist Design',
     description: 'Less is more. Understanding the principles of minimalist aesthetics.',

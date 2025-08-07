@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import Login from './pages/Login';
 import Interests from './pages/Interests';
 import Home from './pages/Home';
@@ -63,8 +63,7 @@ const App: React.FC = () => {
   );
 };
 
-// Helper component to conditionally render Navbar
-import { useLocation } from 'react-router-dom';
+
 
 const LocationBasedNavbar: React.FC = () => {
   const location = useLocation();
