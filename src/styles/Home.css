@@ -1,0 +1,114 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: #f0f2f5;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-stack {
+  position: relative;
+  width: 90%;
+  max-width: 350px;
+  height: 70%;
+  max-height: 500px;
+  margin-bottom: 1.5rem;
+}
+
+.article-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+  user-select: none;
+}
+
+.article-card:active {
+  cursor: grabbing;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-content h3 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.card-content p {
+  font-size: 1rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.overlay-like, .overlay-nope {
+  position: absolute;
+  top: 40px;
+  font-size: 3rem;
+  font-weight: bold;
+  opacity: 0;
+}
+
+.overlay-like {
+  left: 20px;
+  color: #4CAF50;
+  border: 5px solid #4CAF50;
+  padding: 10px;
+  border-radius: 15px;
+  transform: rotate(-15deg);
+}
+
+.overlay-nope {
+  right: 20px;
+  color: #F44336;
+  border: 5px solid #F44336;
+  padding: 10px;
+  border-radius: 15px;
+  transform: rotate(15deg);
+}
+
+.swipe-buttons {
+  display: flex;
+  gap: 1.5rem;
+  z-index: 10;
+}
+
+.swipe-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background-color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.swipe-button:hover {
+  transform: scale(1.1);
+}
+
+.skip-button {
+  color: #F44336;
+}
+
+.save-button {
+  color: #4CAF50;
+}
